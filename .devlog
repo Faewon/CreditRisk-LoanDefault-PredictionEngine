@@ -9,3 +9,4 @@
 2026-08-26T19:54:48+07:00 - feat(ml): add SHAP feature importance breakdown for underwriting audit
 2026-08-26T20:33:28+07:00 - feat(stress): simulate adverse and severely adverse macro shock scenarios
 2026-08-27T15:17:57+07:00 - fix(stress): align PD shift curves with historical FDIC charge-off rates
+2026-08-27T15:25:52+07:00 - feat(bi): add Power BI portfolio expected loss and vintage analysis visuals
