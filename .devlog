@@ -97,3 +97,4 @@
 2026-09-05T20:01:38+07:00 - perf(pipeline): optimize Parquet partitioning for Medallion gold tables
 2026-09-05T20:31:57+07:00 - feat(ml): train XGBoost STP default probability model with early stopping
 2026-09-05T21:14:11+07:00 - feat(ml): compute KS statistic, Gini coefficient, and ROC-AUC benchmarks
+2026-09-05T23:20:15+07:00 - feat(ml): add SHAP feature importance breakdown for underwriting audit
