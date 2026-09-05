@@ -92,3 +92,4 @@
 2026-09-05T13:58:31+07:00 - feat(bronze): ingest 2.78M HMDA mortgage records into staging layer
 2026-09-05T15:49:21+07:00 - feat(bronze): add FRED macroeconomic and FDIC bank health ingestion scripts
 2026-09-05T16:48:47+07:00 - feat(silver): standardize DTI, LTV, and borrower income transformations
+2026-09-05T18:36:57+07:00 - fix(silver): handle missing credit tier codes and extreme LTV outliers
