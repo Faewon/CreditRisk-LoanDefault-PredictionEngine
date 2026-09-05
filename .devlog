@@ -85,3 +85,4 @@
 2026-10-09T10:27:15+07:00 - docs(ba): refine BPMN 2.0 automated underwriting workflow diagram
 2026-10-09T10:55:36+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
 2026-09-05T08:53:21+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
+2026-09-05T09:46:42+07:00 - refactor(scripts): streamline end-to-end pipeline CLI flags and logging
