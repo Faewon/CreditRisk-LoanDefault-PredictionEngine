@@ -91,3 +91,4 @@
 2026-09-05T11:50:36+07:00 - chore: verify .env.example variables and clean up temporary artifacts
 2026-09-05T13:58:31+07:00 - feat(bronze): ingest 2.78M HMDA mortgage records into staging layer
 2026-09-05T15:49:21+07:00 - feat(bronze): add FRED macroeconomic and FDIC bank health ingestion scripts
+2026-09-05T16:48:47+07:00 - feat(silver): standardize DTI, LTV, and borrower income transformations
