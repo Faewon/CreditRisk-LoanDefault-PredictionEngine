@@ -29,3 +29,4 @@
 2026-09-05T17:13:31+07:00 - fix(stress): align PD shift curves with historical FDIC charge-off rates
 2026-09-07T10:35:23+07:00 - feat(bi): add Power BI portfolio expected loss and vintage analysis visuals
 2026-09-08T09:21:51+07:00 - docs(ba): refine BPMN 2.0 automated underwriting workflow diagram
+2026-09-08T10:51:56+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
