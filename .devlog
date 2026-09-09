@@ -32,3 +32,4 @@
 2026-09-08T10:51:56+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
 2026-09-08T16:44:26+07:00 - refactor(scripts): streamline end-to-end pipeline CLI flags and logging
 2026-09-09T17:36:19+07:00 - fix(pipeline): enforce schema validation before gold layer write
+2026-09-09T20:18:57+07:00 - docs: polish architecture diagrams and model performance tables in README
