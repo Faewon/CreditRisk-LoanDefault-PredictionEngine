@@ -34,3 +34,4 @@
 2026-09-09T17:36:19+07:00 - fix(pipeline): enforce schema validation before gold layer write
 2026-09-09T20:18:57+07:00 - docs: polish architecture diagrams and model performance tables in README
 2026-09-10T17:25:15+07:00 - chore: verify .env.example variables and clean up temporary artifacts
+2026-09-10T22:11:24+07:00 - feat(bronze): ingest 2.78M HMDA mortgage records into staging layer
