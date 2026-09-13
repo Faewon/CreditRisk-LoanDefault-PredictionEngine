@@ -41,3 +41,4 @@
 2026-09-11T13:46:18+07:00 - feat(gold): join loan-level features with macro unemployment and rate series
 2026-09-12T14:32:09+07:00 - perf(pipeline): optimize Parquet partitioning for Medallion gold tables
 2026-09-13T11:06:35+07:00 - feat(ml): train XGBoost STP default probability model with early stopping
+2026-09-13T15:03:26+07:00 - feat(ml): compute KS statistic, Gini coefficient, and ROC-AUC benchmarks
