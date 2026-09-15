@@ -46,6 +46,7 @@ This platform establishes an institutional-grade, automated **Credit Risk Assess
 ```
 CreditRisk-LoanDefault-PredictionEngine/
 │
+├── LICENSE.md                               # MIT License
 ├── README.md                                # Master project documentation (Root)
 ├── requirements.txt                         # Python dependencies
 ├── .gitignore                               # Git ignore rules
