@@ -49,3 +49,4 @@
 2026-09-15T17:33:57+07:00 - docs(ba): refine BPMN 2.0 automated underwriting workflow diagram
 2026-09-15T21:04:06+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
 2026-09-17T10:49:02+07:00 - refactor(scripts): streamline end-to-end pipeline CLI flags and logging
+2026-09-17T13:44:50+07:00 - fix(pipeline): enforce schema validation before gold layer write
