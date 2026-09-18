@@ -53,3 +53,4 @@
 2026-09-17T14:32:16+07:00 - docs: polish architecture diagrams and model performance tables in README
 2026-09-17T16:51:50+07:00 - chore: verify .env.example variables and clean up temporary artifacts
 2026-09-18T12:50:48+07:00 - feat(bronze): ingest 2.78M HMDA mortgage records into staging layer
+2026-09-18T13:10:03+07:00 - feat(bronze): add FRED macroeconomic and FDIC bank health ingestion scripts
