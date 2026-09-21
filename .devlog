@@ -56,3 +56,4 @@
 2026-09-18T13:10:03+07:00 - feat(bronze): add FRED macroeconomic and FDIC bank health ingestion scripts
 2026-09-18T19:25:36+07:00 - feat(silver): standardize DTI, LTV, and borrower income transformations
 2026-09-20T10:40:20+07:00 - fix(silver): handle missing credit tier codes and extreme LTV outliers
+2026-09-21T13:16:59+07:00 - feat(gold): join loan-level features with macro unemployment and rate series
