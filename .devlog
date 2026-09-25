@@ -66,3 +66,4 @@
 2026-09-25T10:18:28+07:00 - feat(bi): add Power BI portfolio expected loss and vintage analysis visuals
 2026-09-25T10:32:58+07:00 - docs(ba): refine BPMN 2.0 automated underwriting workflow diagram
 2026-09-25T13:08:03+07:00 - docs(ba): update BRD risk-appetite rules and STP approval thresholds
+2026-09-25T22:37:42+07:00 - refactor(scripts): streamline end-to-end pipeline CLI flags and logging
