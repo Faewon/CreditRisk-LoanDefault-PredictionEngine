@@ -100,3 +100,4 @@
 2026-09-05T23:20:15+07:00 - feat(ml): add SHAP feature importance breakdown for underwriting audit
 2026-09-26T09:10:33+07:00 - refactor(scripts): streamline end-to-end pipeline CLI flags and logging
 2026-09-26T09:36:30+07:00 - fix(pipeline): enforce schema validation before gold layer write
+2026-09-26T10:04:02+07:00 - docs: polish architecture diagrams and model performance tables in README
