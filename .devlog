@@ -75,3 +75,4 @@
 2026-10-01T10:08:36+07:00 - feat(silver): standardize DTI, LTV, and borrower income transformations
 2026-10-05T10:26:36+07:00 - fix(silver): handle missing credit tier codes and extreme LTV outliers
 2026-10-05T19:42:11+07:00 - feat(gold): join loan-level features with macro unemployment and rate series
+2026-10-05T19:54:46+07:00 - perf(pipeline): optimize Parquet partitioning for Medallion gold tables
