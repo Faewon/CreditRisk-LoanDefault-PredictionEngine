@@ -76,3 +76,4 @@
 2026-10-05T10:26:36+07:00 - fix(silver): handle missing credit tier codes and extreme LTV outliers
 2026-10-05T19:42:11+07:00 - feat(gold): join loan-level features with macro unemployment and rate series
 2026-10-05T19:54:46+07:00 - perf(pipeline): optimize Parquet partitioning for Medallion gold tables
+2026-10-06T22:00:56+07:00 - feat(ml): train XGBoost STP default probability model with early stopping
