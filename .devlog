@@ -80,3 +80,4 @@
 2026-10-07T14:45:24+07:00 - feat(ml): compute KS statistic, Gini coefficient, and ROC-AUC benchmarks
 2026-10-07T22:00:13+07:00 - feat(ml): add SHAP feature importance breakdown for underwriting audit
 2026-10-07T22:23:24+07:00 - feat(stress): simulate adverse and severely adverse macro shock scenarios
+2026-10-07T22:25:36+07:00 - fix(stress): align PD shift curves with historical FDIC charge-off rates
