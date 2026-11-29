@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Credit Risk & Loan Default Prediction Engine Banner" width="100%"/>
+<img src="assets/banner.png?v=2" alt="Credit Risk & Loan Default Prediction Engine Banner" width="100%"/>
 
 <br/>
 
