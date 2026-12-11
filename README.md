@@ -12,7 +12,7 @@
 [![Power BI](https://img.shields.io/badge/Power%20BI-5--Page%20Suite-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](#6-power-bi-executive-dashboard-suite)
 [![Tableau](https://img.shields.io/badge/Tableau-Public%20Data%20Story-E97627?style=for-the-badge&logo=tableau&logoColor=white)](#62-tableau-public-data-story-housing-affordability--credit-access)
 [![Compliance](https://img.shields.io/badge/Standards-Basel%20%7C%20IFRS9%20%7C%20ECOA%20%7C%20BPMN%202.0-6366F1?style=for-the-badge)](#7-business-analysis--enterprise-architecture)
-[![CI](https://github.com/Faewon/CreditRisk-LoanDefault-PredictionEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/Faewon/CreditRisk-LoanDefault-PredictionEngine/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Faewon/CreditRisk-LoanDefault-PredictionEngine/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Faewon/CreditRisk-LoanDefault-PredictionEngine/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-94A3B8?style=for-the-badge)](LICENSE.md)
 
 [Executive Summary](#1-executive-summary--problem-statement) •
@@ -63,7 +63,7 @@ CreditRisk-LoanDefault-PredictionEngine/
 ├── .gitattributes                            # Git LFS tracking for CSV datasets
 ├── .gitignore                                # Git ignore rules
 ├── .github/workflows/
-│   └── ci.yml                                # GitHub Actions CI (syntax + 12 unit/integrity tests)
+│   └── ci.yml                                # GitHub Actions CI (syntax + 14 unit/integrity tests)
 ├── assets/
 │   └── banner.png                            # Institutional README hero banner
 ├── scripts/
@@ -144,7 +144,7 @@ CreditRisk-LoanDefault-PredictionEngine/
 
 ### Data Extraction Sources
 1. **CFPB HMDA API** (`ffiec.cfpb.gov`): 2.78M mortgage loan applications across California, Texas, and Florida.
-2. **Federal Reserve FRED API** (`api.stlouisfed.org`): 10 macroeconomic series (`FEDFUNDS`, `MORTGAGE30US`, `DGS10`, `T10Y2Y`, `UNRATE`, `CPIAUCSL`, `DRALACBS`, `DRSFRMACBN`, `GDP`, `CSUSHPINSA`).
+2. **Federal Reserve FRED API** (`api.stlouisfed.org`): 10 macroeconomic series (`FEDFUNDS`, `MORTGAGE30US`, `DGS10`, `T10Y2Y`, `UNRATE`, `CPIAUCSL`, `DRALACBS`, `DRSFRMACBS`, `GDP`, `CSUSHPINSA`).
 3. **FDIC BankFind Suite** (`banks.data.fdic.gov`): Commercial bank quarterly financials and historical failure records.
 
 ---
@@ -163,7 +163,7 @@ CreditRisk-LoanDefault-PredictionEngine/
 | **XGBoost Classifier** | **`0.9973`** | **`0.9911`** | **`0.9940`** | **`0.9890`** | **`0.9915`** | Production Scoring (STP) |
 
 > [!NOTE]
-> **Data Leakage & Governance Note:** Post-origination variables (`interest_rate`, `rate_spread`, `property_value`, `total_loan_costs`) were audited and excluded prior to training. Because HMDA underwriting rules exhibit sharp non-linear policy cutoffs (e.g., DTI/LTV cliffs and missing-field patterns), `XGBoost` captures policy boundaries aggressively (`0.9973 AUC`), while the linear `Logistic Regression` challenger (`0.7550 AUC`) is intentionally used as the conservative **Macroeconomic Stress Testing** engine to avoid overfitting regulatory capital projections.
+> **Data Leakage & Governance Note:** Direct denial codes (`denial_reason-1/2/3`) and protected demographic attributes (`applicant_race-1`, `applicant_age`, `applicant_sex`) are dropped prior to training. However, the current Gold feature store still retains `interest_rate`, `property_value`, derived rate interactions (`rate_vs_market`, `rate_x_dti`), and full-sample `state_denial_rate`. Because denied HMDA applications rarely report an `interest_rate` and receive median imputation, `XGBoost` exploits that missingness/imputation boundary (`0.9973 AUC`). For this reason, the linear `Logistic Regression` challenger (`0.7550 AUC`) is intentionally used as the conservative **Macroeconomic Stress Testing** engine, and a production re-training pass should exclude post-origination rate fields and fit target encoders strictly inside cross-validation folds.
 
 <div align="center">
   <img src="B.%20ML%20%26%20Analytics/models%20results/model_comparison.png" alt="ROC and Precision-Recall Curve Comparison" width="95%"/>
@@ -195,6 +195,8 @@ $$\text{Expected Loss (EL)} = \text{PD} \times \text{LGD} \times \text{EAD}$$
 ---
 
 ## 6. Power BI Executive Dashboard Suite
+
+### 6.1 5-Page Banking Risk Dashboard
 
 The interactive workbook ([CreditRisk_Dashboard.pbix](B.%20ML%20%26%20Analytics/dashboard/CreditRisk_Dashboard.pbix)) delivers 5 executive views:
 
@@ -376,7 +378,7 @@ Execute notebooks in `B. ML & Analytics/` sequentially:
 ```
 
 ### 8.5 Generate Tableau Public Data Pack & Packaged Workbooks (`.twbx`)
-Rebuild the lightweight 7-sheet Excel workbook, CSV marts, and validated `.twbx` dashboards via `cwtwb`:
+Rebuild the lightweight 7-sheet Excel workbook and CSV marts (requires `openpyxl` from `requirements.txt`), and optionally regenerate the validated `.twbx` dashboards (requires the optional `cwtwb` package):
 ```bash
 python "B. ML & Analytics/tableau/build_tableau_data.py"
 python "B. ML & Analytics/tableau/build_tableau_workbooks.py"
@@ -384,7 +386,7 @@ python "B. ML & Analytics/tableau/build_tableau_workbooks.py"
 
 ### 8.6 Run Automated Tests & CLI Underwriting Scorer
 ```bash
-# Run all 12 pipeline, scorer, and Tableau .twbx/.xlsx integrity checks
+# Run all 14 pipeline, scorer, and Tableau .twbx/.xlsx integrity checks
 python -m unittest discover -s tests -v
 
 # Score a single mortgage application against 3-tier STP & recession DTI rules

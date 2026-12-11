@@ -102,9 +102,10 @@ pip install -r ../requirements.txt
 ```
 
 ### FRED API Configuration
-In `02_scrape_fred_macro.ipynb` (or `src/fred_client.py`), provide your FRED API key directly:
-```python
-FRED_API_KEY = "your_fred_api_key_here"
+Copy `.env.example` in the repository root to `.env` and set your free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) (loaded automatically via `python-dotenv` in `02_scrape_fred_macro.ipynb`):
+```bash
+cp ../.env.example ../.env
+# Edit ../.env and set: FRED_API_KEY=your_fred_api_key_here
 ```
 
 ### Notebook Execution Order:

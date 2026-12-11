@@ -77,10 +77,14 @@ def clean_hmda_loans(
     for col in cat_cols:
         df[col] = df[col].fillna("Unknown")
 
-    # 6. Basic feature engineering
-    df["loan_to_income"] = df["loan_amount"] / (
-        df["income"].replace(0, np.nan) + 1
+    # 6. Basic feature engineering (HMDA income is reported in $K; loan_amount is in $USD)
+    income_usd = df["income"] * 1000.0
+    df["loan_to_income"] = np.where(
+        income_usd > 0,
+        df["loan_amount"] / income_usd,
+        np.nan,
     )
+    df["loan_to_income"] = df["loan_to_income"].fillna(df["loan_to_income"].median())
     df["high_dti"] = (df["debt_to_income_ratio"] > 43).astype(int)
 
     return df

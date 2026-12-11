@@ -21,7 +21,7 @@ DEFAULT_SERIES = {
     "UNRATE": "Unemployment Rate",
     "CPIAUCSL": "Consumer Price Index",
     "DRALACBS": "Delinquency Rate All Loans",
-    "DRSFRMACBN": "Delinquency Rate Mortgage SFR",
+    "DRSFRMACBS": "Delinquency Rate Mortgage SFR",
     "GDP": "Gross Domestic Product",
     "CSUSHPINSA": "Case-Shiller Home Price Index",
 }
@@ -56,7 +56,7 @@ def scrape_fred_series(
         "observation_start": start_date,
     }
 
-    response = requests.get(FRED_BASE, params=params)
+    response = requests.get(FRED_BASE, params=params, timeout=30)
     response.raise_for_status()
 
     observations = response.json()["observations"]

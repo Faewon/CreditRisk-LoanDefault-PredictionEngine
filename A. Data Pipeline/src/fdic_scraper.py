@@ -48,7 +48,7 @@ def scrape_fdic_financials(
     }
 
     print(f"[SCRAPING] FDIC Financials (report date: {report_date})")
-    response = requests.get(url, params=params)
+    response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
 
     data = response.json()["data"]
@@ -84,7 +84,7 @@ def scrape_fdic_failures(limit: int = 5000) -> pd.DataFrame:
     }
 
     print("[SCRAPING] FDIC Bank Failures")
-    response = requests.get(url, params=params)
+    response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
 
     data = response.json()["data"]

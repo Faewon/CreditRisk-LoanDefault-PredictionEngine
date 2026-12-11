@@ -57,7 +57,7 @@ def scrape_hmda_loans(
         }
 
         print(f"[SCRAPING] HMDA {year} | States: {states} | Actions: {actions_taken}")
-        response = requests.get(HMDA_BASE, params=params, stream=True)
+        response = requests.get(HMDA_BASE, params=params, stream=True, timeout=60)
         response.raise_for_status()
 
         # Stream to temp file for large responses
@@ -101,6 +101,6 @@ def scrape_hmda_aggregations(
         "actions_taken": ",".join(str(a) for a in actions_taken),
     }
 
-    response = requests.get(url, params=params)
+    response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
     return response.json()

@@ -59,6 +59,8 @@ class TestCleaningPipeline(unittest.TestCase):
         self.assertEqual(cleaned["high_dti"].tolist(), [0, 1, 0, 1])
         self.assertFalse(cleaned["loan_amount"].isna().any())
         self.assertFalse(cleaned["interest_rate"].isna().any())
+        # HMDA income is in $K (120.0 = $120K), so $300K / $120K = 2.5x LTI
+        self.assertAlmostEqual(cleaned["loan_to_income"].iloc[0], 2.5, places=6)
 
     def test_clean_fred_macro_resamples_and_derives_spread(self):
         dates = pd.date_range("2021-01-01", periods=15, freq="MS")

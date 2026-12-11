@@ -13,7 +13,7 @@
 This module delivers the end-to-end analytical and machine learning intelligence layer for the credit risk engine:
 - **Predictive Underwriting**: Probability of Default (PD) classification trained on **2.78 Million public loan applications**.
 - **Macroeconomic Stress Testing**: Capital adequacy and Expected Loss (EL) simulation across 4 macroeconomic shock scenarios.
-- **Business Intelligence**: A 5-page institutional Power BI Dashboard suite covering portfolio overview, risk segmentation, macro trends, stress tests, and model governance.
+- **Business Intelligence**: A 5-page institutional Power BI Dashboard suite plus a 9-tab Senior BI Tableau Public suite (`tableau/`) covering portfolio overview, housing affordability, macro trends, stress tests, and model governance.
 
 ---
 
@@ -29,11 +29,23 @@ B. ML & Analytics/
 │
 ├── dashboard/                       # Power BI Dashboard & Visual Assets
 │   ├── CreditRisk_Dashboard.pbix    # Complete 5-page interactive Power BI report
-│   ├── 01_NPL_Overview.png          # Page 1: Portfolio exposure & denial KPIs
-│   ├── 02_Risk_Segmentation.png     # Page 2: Risk by product, purpose & income tiers
-│   ├── 03_Macro_Trends.png          # Page 3: Federal Reserve rates & delinquency cycles
-│   ├── 04_Stress_Testing.png        # Page 4: Scenario PD migration & Expected Loss
-│   └── 05_Model_Performance.png    # Page 5: ROC/PR curves & governance matrix
+│   ├── 01_NPL_Overview.jpg          # Page 1: Portfolio exposure & denial KPIs
+│   ├── 02_Risk_Segmentation.jpg     # Page 2: Risk by product, purpose & income tiers
+│   ├── 03_Macro_Trends.jpg          # Page 3: Federal Reserve rates & delinquency cycles
+│   ├── 04_Stress_Test.jpg           # Page 4: Scenario PD migration & Expected Loss
+│   └── 05_Model_Performance.jpg     # Page 5: ROC/PR curves & governance matrix
+│
+├── tableau/                         # Senior BI Tableau Suite (9 Tabs across 2 .twbx Workbooks)
+│   ├── CreditRisk_Housing_Affordability_Dashboard.twbx
+│   ├── Macro_Affordability_Squeeze_2019_2026.twbx
+│   ├── CreditRisk_Tableau_DataPack.xlsx
+│   ├── build_tableau_data.py
+│   ├── build_tableau_workbooks.py
+│   ├── BUSINESS_PROBLEM_AND_QUESTIONS.md
+│   ├── METHODOLOGY_DATA_DICTIONARY.md
+│   ├── TABLEAU_BUILD_GUIDE.md
+│   ├── data/
+│   └── screenshots/
 │
 ├── models/                          # Serialized Model Artifacts (joblib)
 │   ├── xgboost_model.pkl            # Champion model (Production scoring engine)
@@ -64,7 +76,7 @@ We deploy a **Dual-Engine Model Strategy**:
 +---------------------+-------------+-----------------+---------------+------------+--------------+--------------------------+
 ```
 
-- **Data Leakage Safeguards**: Rigorous pre-training audits removed post-origination variables (`interest_rate`, `rate_spread`, `property_value`, `total_loan_costs`) ensuring zero target contamination.
+- **Data Leakage & Governance Note**: Denial codes (`denial_reason-1/2/3`) and protected attributes are dropped before training. The current Gold feature store still includes `interest_rate`, `property_value`, rate interactions (`rate_vs_market`, `rate_x_dti`), and full-sample `state_denial_rate`; median imputation of missing `interest_rate` on denied HMDA records drives XGBoost's `0.9973 AUC`, which is why the linear Logistic Regression challenger (`0.7550 AUC`) is used for regulatory stress testing.
 
 ---
 

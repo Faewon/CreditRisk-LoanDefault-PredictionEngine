@@ -59,6 +59,8 @@ def evaluate_application(
     """Apply policy rules aligned with the BRD 3-Tier STP Gateway and stress scenarios."""
     if income_usd <= 0 or loan_amount_usd <= 0 or property_value_usd <= 0:
         raise ValueError("income_usd, loan_amount_usd, and property_value_usd must be positive.")
+    if dti_pct < 0 or rate_pct < 0 or term_years <= 0:
+        raise ValueError("dti_pct and rate_pct must be non-negative, and term_years must be positive.")
 
     state_key = state.upper()
     bench = STATE_BENCHMARKS.get(
@@ -85,7 +87,7 @@ def evaluate_application(
 
     if dti_pct <= 36.0 and ltv <= 80.0 and not flags:
         tier = "Tier 1 — Auto-Approve (STP)"
-    elif dti_pct > 50.0 or len(flags) >= 3:
+    elif dti_pct > 50.0 or ltv > 95.0 or len(flags) >= 3:
         tier = "Tier 3 — High-Risk Decline"
     else:
         tier = "Tier 2 — Manual Underwriting Review"
@@ -111,7 +113,7 @@ def main() -> None:
     parser.add_argument("--loan-amount", type=float, required=True, help="Requested loan amount in USD")
     parser.add_argument("--property-value", type=float, required=True, help="Collateral property value in USD")
     parser.add_argument("--dti", type=float, required=True, help="Debt-to-Income ratio in percent (e.g. 34)")
-    parser.add_argument("--rate", type=float, default=6.66, help="Annual 30Y mortgage interest rate (%)")
+    parser.add_argument("--rate", type=float, default=6.66, help="Annual 30Y mortgage interest rate (%%)")
     parser.add_argument("--state", type=str, default="CA", help="2-letter U.S. state code (CA, FL, TX)")
     parser.add_argument("--term", type=int, default=30, help="Loan term in years (default: 30)")
     parser.add_argument("--json", action="store_true", help="Output result as formatted JSON")
