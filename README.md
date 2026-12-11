@@ -101,8 +101,9 @@ CreditRisk-LoanDefault-PredictionEngine/
 │   │   ├── CreditRisk_Housing_Affordability_Dashboard.twbx  # 6-tab suite (Overview, Income, Affordability, Equity, Detail/Export, Methodology)
 │   │   ├── Macro_Affordability_Squeeze_2019_2026.twbx       # 3-tab FRED cost-of-living suite (Inflation vs Home Prices, Payment Shock, Methodology)
 │   │   ├── build_tableau_data.py             # Reproducible aggregator (2.83M rows -> 340 KB Excel pack)
-│   │   ├── build_tableau_workbooks.py        # Senior BI cwtwb workbook builder & XSD validator (v4)
+│   │   ├── build_tableau_workbooks.py        # Senior BI cwtwb workbook builder & XSD validator
 │   │   ├── CreditRisk_Tableau_DataPack.xlsx  # 7-sheet Tableau-ready workbook with data dictionary
+│   │   ├── BUSINESS_PROBLEM_AND_QUESTIONS.md # Business problems solved, question matrix & stakeholder playbook
 │   │   ├── METHODOLOGY_DATA_DICTIONARY.md    # Official KPI formulas, data lineage & FIPS audit notes
 │   │   ├── TABLEAU_BUILD_GUIDE.md            # Editorial storytelling & Tableau Public guide
 │   │   ├── screenshots/                      # Visual-QA verified high-DPI dashboard previews
@@ -270,7 +271,7 @@ Complementing the internal banking Power BI suite, the [`B. ML & Analytics/table
 - **Packaged Tableau Workbooks (`.twbx`, self-contained — open directly in Tableau Desktop / Tableau Public):**
   - [`CreditRisk_Housing_Affordability_Dashboard.twbx`](B.%20ML%20%26%20Analytics/tableau/CreditRisk_Housing_Affordability_Dashboard.twbx) — **6 tab-linked dashboards** (`Overview`, `Income`, `Prices`, `Equity`, `Data Table`, `Notes`) with `60/60` verified navigation buttons, hidden component sheets, `0` calc audit issues & automatic phone layouts.
   - [`Macro_Affordability_Squeeze_2019_2026.twbx`](B.%20ML%20%26%20Analytics/tableau/Macro_Affordability_Squeeze_2019_2026.twbx) — **3 tab-linked editorial dashboards** (`Inflation`, `Payments`, `Notes`) with `12/12` verified navigation buttons, continuous 2019–2026 `MONTHTRUNC(Date)` curves, honest Aug 2026 KPIs & stress-test capital matrix.
-- **Excel Data Pack & Documentation:** [`CreditRisk_Tableau_DataPack.xlsx`](B.%20ML%20%26%20Analytics/tableau/CreditRisk_Tableau_DataPack.xlsx) *(340 KB, 7 clean sheets)* · [`METHODOLOGY_DATA_DICTIONARY.md`](B.%20ML%20%26%20Analytics/tableau/METHODOLOGY_DATA_DICTIONARY.md) · [`TABLEAU_BUILD_GUIDE.md`](B.%20ML%20%26%20Analytics/tableau/TABLEAU_BUILD_GUIDE.md)
+- **Excel Data Pack & Documentation:** [`CreditRisk_Tableau_DataPack.xlsx`](B.%20ML%20%26%20Analytics/tableau/CreditRisk_Tableau_DataPack.xlsx) *(340 KB, 7 clean sheets)* · [`BUSINESS_PROBLEM_AND_QUESTIONS.md`](B.%20ML%20%26%20Analytics/tableau/BUSINESS_PROBLEM_AND_QUESTIONS.md) · [`METHODOLOGY_DATA_DICTIONARY.md`](B.%20ML%20%26%20Analytics/tableau/METHODOLOGY_DATA_DICTIONARY.md) · [`TABLEAU_BUILD_GUIDE.md`](B.%20ML%20%26%20Analytics/tableau/TABLEAU_BUILD_GUIDE.md)
 
 ---
 
