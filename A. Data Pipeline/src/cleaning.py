@@ -73,7 +73,7 @@ def clean_hmda_loans(
     )
     df[num_cols] = df[num_cols].fillna(df[num_cols].median())
 
-    cat_cols = df.select_dtypes(include=["object"]).columns
+    cat_cols = df.select_dtypes(include=["object", "string"]).columns
     for col in cat_cols:
         df[col] = df[col].fillna("Unknown")
 
