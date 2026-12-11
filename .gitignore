@@ -50,6 +50,8 @@ Thumbs.db
 *.tmp
 AutoRecovery*
 
-# Generated large intermediate Tableau cube (already bundled compressed inside .twbx)
+# --- Generated Intermediate Tableau Build & QA Artifacts (bundled inside .twbx) ---
 B. ML & Analytics/tableau/data/tableau_credit_access_v6.csv
+B. ML & Analytics/tableau/data/tableau_macro_timeline_v6.csv
+B. ML & Analytics/tableau/layouts/
 B. ML & Analytics/tableau/qa_renders/
