@@ -12,6 +12,7 @@
 [![Power BI](https://img.shields.io/badge/Power%20BI-5--Page%20Suite-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](#6-power-bi-executive-dashboard-suite)
 [![Tableau](https://img.shields.io/badge/Tableau-Public%20Data%20Story-E97627?style=for-the-badge&logo=tableau&logoColor=white)](#62-tableau-public-data-story-housing-affordability--credit-access)
 [![Compliance](https://img.shields.io/badge/Standards-Basel%20%7C%20IFRS9%20%7C%20ECOA%20%7C%20BPMN%202.0-6366F1?style=for-the-badge)](#7-business-analysis--enterprise-architecture)
+[![CI](https://github.com/Faewon/CreditRisk-LoanDefault-PredictionEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/Faewon/CreditRisk-LoanDefault-PredictionEngine/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-94A3B8?style=for-the-badge)](LICENSE.md)
 
 [Executive Summary](#1-executive-summary--problem-statement) •
@@ -61,10 +62,17 @@ CreditRisk-LoanDefault-PredictionEngine/
 ├── .env.example                              # Environment variable template (FRED_API_KEY)
 ├── .gitattributes                            # Git LFS tracking for CSV datasets
 ├── .gitignore                                # Git ignore rules
+├── .github/workflows/
+│   └── ci.yml                                # GitHub Actions CI (syntax + 12 unit/integrity tests)
 ├── assets/
 │   └── banner.png                            # Institutional README hero banner
 ├── scripts/
-│   └── build_banner.py                       # Reproducible Pillow banner generator
+│   ├── build_banner.py                       # Reproducible Pillow banner generator
+│   └── score_loan.py                         # CLI underwriting & recession DTI stress calculator
+├── tests/
+│   ├── test_pipeline.py                      # Unit tests for cleaning & Gold feature engineering
+│   ├── test_tableau_deliverables.py          # Excel data-pack & .twbx archive integrity checks
+│   └── test_scorer.py                        # Unit tests for CLI policy scorer
 ├── documents/
 │   ├── report.md                             # Executive technical report (Markdown)
 │   └── report.pdf                            # Executive technical report (PDF)
@@ -372,6 +380,15 @@ Rebuild the lightweight 7-sheet Excel workbook, CSV marts, and validated `.twbx`
 ```bash
 python "B. ML & Analytics/tableau/build_tableau_data.py"
 python "B. ML & Analytics/tableau/build_tableau_workbooks.py"
+```
+
+### 8.6 Run Automated Tests & CLI Underwriting Scorer
+```bash
+# Run all 12 pipeline, scorer, and Tableau .twbx/.xlsx integrity checks
+python -m unittest discover -s tests -v
+
+# Score a single mortgage application against 3-tier STP & recession DTI rules
+python scripts/score_loan.py --income 110000 --loan-amount 360000 --property-value 450000 --dti 34 --rate 6.66 --state CA
 ```
 
 ---
