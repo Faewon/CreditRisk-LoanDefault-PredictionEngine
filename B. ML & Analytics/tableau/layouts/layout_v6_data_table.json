@@ -1,0 +1,212 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "style": {
+    "background-color": "#F1F5F9",
+    "padding": "10"
+  },
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 64,
+      "corner_radius": 8,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "6",
+        "padding": "6"
+      },
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "U.S. Mortgage Access & Affordability",
+              "font_size": "14",
+              "bold": true,
+              "font_color": "#0F172A",
+              "font_alignment": "0"
+            }
+          ],
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "padding": "4"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Overview",
+          "caption": "Overview",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Income",
+          "caption": "Income",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Prices",
+          "caption": "Prices",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Equity",
+          "caption": "Equity",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Data Table",
+          "font_size": "9",
+          "font_color": "#FFFFFF",
+          "bold": true,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "background-color": "#1E3A5F",
+            "margin": "3",
+            "padding": "6"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Notes",
+          "caption": "Notes",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 112,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 68,
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "County Detail & Excel Export  \u2014  379 verified counties (Filter right, export via Crosstab)",
+              "font_size": "10",
+              "bold": true,
+              "font_color": "#0F172A",
+              "font_alignment": "0"
+            }
+          ],
+          "weight": 1,
+          "corner_radius": 8,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "6",
+            "padding": "10"
+          }
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "fixed_size": 430,
+          "corner_radius": 8,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "6",
+            "padding": "4"
+          },
+          "children": [
+            {
+              "type": "filter",
+              "worksheet": "County Detail Table",
+              "field": "State",
+              "mode": "dropdown"
+            },
+            {
+              "type": "filter",
+              "worksheet": "County Detail Table",
+              "field": "Purpose",
+              "mode": "dropdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "worksheet",
+      "name": "County Detail Table",
+      "weight": 1,
+      "fit": "width",
+      "corner_radius": 8,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "6",
+        "padding": "10"
+      }
+    },
+    {
+      "type": "text",
+      "runs": [
+        {
+          "text": "Sources: CFPB HMDA 2022 (2,758,435 filings across 379 counties in CA, FL, TX) & U.S. Census FIPS \u00b7 See Notes tab.",
+          "font_size": "8",
+          "bold": false,
+          "font_color": "#64748B",
+          "font_alignment": "0"
+        }
+      ],
+      "fixed_size": 24,
+      "style": {
+        "background-color": "#F1F5F9",
+        "margin": "2",
+        "padding": "2"
+      }
+    }
+  ]
+}

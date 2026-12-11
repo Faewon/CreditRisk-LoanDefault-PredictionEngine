@@ -1,0 +1,175 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "style": {
+    "background-color": "#F1F5F9",
+    "padding": "10"
+  },
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 64,
+      "corner_radius": 8,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "6",
+        "padding": "6"
+      },
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "U.S. Cost-of-Living & Housing Squeeze (2019\u20132026)",
+              "font_size": "14",
+              "bold": true,
+              "font_color": "#0F172A",
+              "font_alignment": "0"
+            }
+          ],
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "padding": "4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Inflation",
+          "font_size": "9",
+          "font_color": "#FFFFFF",
+          "bold": true,
+          "fixed_size": 130,
+          "corner_radius": 6,
+          "style": {
+            "background-color": "#1E3A5F",
+            "margin": "3",
+            "padding": "6"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Payments",
+          "caption": "Payments",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 130,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        },
+        {
+          "type": "navigation_button",
+          "target_dashboard": "Notes",
+          "caption": "Notes",
+          "background_color": "#E2E8F0",
+          "font_color": "#334155",
+          "bold": false,
+          "fixed_size": 130,
+          "corner_radius": 6,
+          "style": {
+            "margin": "3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 132,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "Hero Home Price Surge",
+          "weight": 30,
+          "fit": "entire",
+          "corner_radius": 8,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "6",
+            "padding": "10"
+          }
+        },
+        {
+          "type": "worksheet",
+          "name": "Inflation Snapshot KPIs",
+          "weight": 52,
+          "fit": "entire",
+          "corner_radius": 8,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "6",
+            "padding": "10"
+          }
+        },
+        {
+          "type": "container",
+          "direction": "vertical",
+          "fixed_size": 230,
+          "corner_radius": 8,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "6",
+            "padding": "10"
+          },
+          "children": [
+            {
+              "type": "filter",
+              "worksheet": "Home Prices vs CPI",
+              "field": "Macro Era",
+              "mode": "dropdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "worksheet",
+      "name": "Home Prices vs CPI",
+      "weight": 1,
+      "fit": "entire",
+      "corner_radius": 8,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "6",
+        "padding": "10"
+      }
+    },
+    {
+      "type": "text",
+      "runs": [
+        {
+          "text": "Sources: Federal Reserve Economic Data (FRED, Jan 2019\u2013Aug 2026) \u2014 CPIAUCSL, CSUSHPINSA, MORTGAGE30US, UNRATE \u00b7 See Notes tab.",
+          "font_size": "8",
+          "bold": false,
+          "font_color": "#64748B",
+          "font_alignment": "0"
+        }
+      ],
+      "fixed_size": 24,
+      "style": {
+        "background-color": "#F1F5F9",
+        "margin": "2",
+        "padding": "2"
+      }
+    }
+  ]
+}

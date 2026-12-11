@@ -49,3 +49,7 @@ Thumbs.db
 # --- Power BI Backups & Temp files ---
 *.tmp
 AutoRecovery*
+
+# Generated large intermediate Tableau cube (already bundled compressed inside .twbx)
+B. ML & Analytics/tableau/data/tableau_credit_access_v6.csv
+B. ML & Analytics/tableau/qa_renders/

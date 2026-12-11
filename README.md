@@ -10,6 +10,7 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Medallion%20(Bronze%2FSilver%2FGold)-10B981?style=for-the-badge)](#3-medallion-data-engineering-pipeline)
 [![XGBoost](https://img.shields.io/badge/XGBoost-AUC%200.9973-F59E0B?style=for-the-badge&logo=xgboost&logoColor=white)](#4-machine-learning-modeling--validation)
 [![Power BI](https://img.shields.io/badge/Power%20BI-5--Page%20Suite-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](#6-power-bi-executive-dashboard-suite)
+[![Tableau](https://img.shields.io/badge/Tableau-Public%20Data%20Story-E97627?style=for-the-badge&logo=tableau&logoColor=white)](#62-tableau-public-data-story-housing-affordability--credit-access)
 [![Compliance](https://img.shields.io/badge/Standards-Basel%20%7C%20IFRS9%20%7C%20ECOA%20%7C%20BPMN%202.0-6366F1?style=for-the-badge)](#7-business-analysis--enterprise-architecture)
 [![License](https://img.shields.io/badge/License-MIT-94A3B8?style=for-the-badge)](LICENSE.md)
 
@@ -17,6 +18,7 @@
 [Architecture](#3-medallion-data-engineering-pipeline) •
 [ML & Stress Testing](#4-machine-learning-modeling--validation) •
 [Power BI Suite](#6-power-bi-executive-dashboard-suite) •
+[Tableau Story](#62-tableau-public-data-story-housing-affordability--credit-access) •
 [BA Artifacts](#7-business-analysis--enterprise-architecture) •
 [Quick Start](#8-execution--installation-guide)
 
@@ -95,6 +97,16 @@ CreditRisk-LoanDefault-PredictionEngine/
 │   │   ├── 03_Macro_Trends.jpg               # Page 3: Fed rates & delinquency cycles
 │   │   ├── 04_Stress_Test.jpg                # Page 4: Scenario PD migration & Expected Loss
 │   │   └── 05_Model_Performance.jpg          # Page 5: ROC/PR curves & governance matrix
+│   ├── tableau/                              # Senior BI Tableau Suite (9 Tabs across 2 .twbx Workbooks)
+│   │   ├── CreditRisk_Housing_Affordability_Dashboard.twbx  # 6-tab suite (Overview, Income, Affordability, Equity, Detail/Export, Methodology)
+│   │   ├── Macro_Affordability_Squeeze_2019_2026.twbx       # 3-tab FRED cost-of-living suite (Inflation vs Home Prices, Payment Shock, Methodology)
+│   │   ├── build_tableau_data.py             # Reproducible aggregator (2.83M rows -> 340 KB Excel pack)
+│   │   ├── build_tableau_workbooks.py        # Senior BI cwtwb workbook builder & XSD validator (v4)
+│   │   ├── CreditRisk_Tableau_DataPack.xlsx  # 7-sheet Tableau-ready workbook with data dictionary
+│   │   ├── METHODOLOGY_DATA_DICTIONARY.md    # Official KPI formulas, data lineage & FIPS audit notes
+│   │   ├── TABLEAU_BUILD_GUIDE.md            # Editorial storytelling & Tableau Public guide
+│   │   ├── screenshots/                      # Visual-QA verified high-DPI dashboard previews
+│   │   └── data/                             # Audited additive CSV marts + 379-county Census FIPS lookup
 │   ├── models/                               # Serialized model artifacts (.pkl)
 │   │   ├── xgboost_model.pkl                 # Champion model (Production STP scoring)
 │   │   ├── logistic_model.pkl                # Challenger model (Basel/IFRS9 stress engine)
@@ -212,6 +224,54 @@ The interactive workbook ([CreditRisk_Dashboard.pbix](B.%20ML%20%26%20Analytics/
   </tr>
 </table>
 
+### 6.2 Tableau Public Data Story: Housing Affordability & Credit Access
+
+Complementing the internal banking Power BI suite, the [`B. ML & Analytics/tableau/`](B.%20ML%20%26%20Analytics/tableau/) module delivers a **9-tab Senior BI Tableau Suite** (2 self-contained `.twbx` workbooks, verified pixel-by-pixel in Tableau Desktop 2026.3) reframing the **FRED (2019–2026)** and **CFPB HMDA (`2,758,435` verified-county filings across `379` U.S. counties)** datasets into a public-facing editorial data story with persistent top-bar tab navigation, benchmarked Hero BANs, an Excel-ready `Data Table` cross-tab, and in-workbook `Notes` documentation:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/01_tableau_overview_map.png" alt="Tableau Desktop: Overview & 379-County Map" width="100%"/><br/>
+      <strong>Overview &amp; 379-County Map (HMDA Suite — Tab 1 of 6)</strong><br/>
+      <sub>25.3% overall denial rate ($1,088.3B exposure, 4.5x Price/Inc) with clamped warm-crimson county choropleth.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/02_tableau_income_barriers.png" alt="Tableau Desktop: Income & Denial Barriers" width="100%"/><br/>
+      <strong>Income &amp; Denial Barriers (HMDA Suite — Tab 2 of 6)</strong><br/>
+      <sub>Under-$50K households denied at 48.9% (+23.7pp vs. 25.3% avg); Debt-to-Income drives 1 in 3 rejections (33.7%).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/03_tableau_affordability_prices.png" alt="Tableau Desktop: 379-County Affordability Scatter" width="100%"/><br/>
+      <strong>County Affordability Scatter (HMDA Suite — Tab 3 of 6)</strong><br/>
+      <sub>Home value vs. applicant income across 379 counties (California 5.6x vs. Florida 3.8x and Texas 3.3x).</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/04_tableau_housing_equity.png" alt="Tableau Desktop: Housing Equity" width="100%"/><br/>
+      <strong>Housing Equity &amp; Access (HMDA Suite — Tab 4 of 6)</strong><br/>
+      <sub>Manufactured homes denied at 61.5% (2.6x site-built), discretionary loans &gt;45%, and Female 26.6% vs. Male 24.2%.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/06_tableau_macro_inflation.png" alt="Tableau Desktop: Inflation vs Home Prices" width="100%"/><br/>
+      <strong>Inflation vs. Home Prices (Macro Suite — Tab 1 of 3)</strong><br/>
+      <sub>Home prices (+64.9%) outpaced CPI (+31.8%) 2-to-1 from Jan 2019 to Aug 2026 (100 = Jan 2019).</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="B.%20ML%20%26%20Analytics/tableau/screenshots/07_tableau_macro_payments.png" alt="Tableau Desktop: Payment Shock & Labor Cushion" width="100%"/><br/>
+      <strong>Payment Shock &amp; Labor Cushion (Macro Suite — Tab 2 of 3)</strong><br/>
+      <sub>Price-adjusted monthly mortgage payments jumped +110% to $3,179/mo while 4.1% unemployment cushioned defaults.</sub>
+    </td>
+  </tr>
+</table>
+
+- **Packaged Tableau Workbooks (`.twbx`, self-contained — open directly in Tableau Desktop / Tableau Public):**
+  - [`CreditRisk_Housing_Affordability_Dashboard.twbx`](B.%20ML%20%26%20Analytics/tableau/CreditRisk_Housing_Affordability_Dashboard.twbx) — **6 tab-linked dashboards** (`Overview`, `Income`, `Prices`, `Equity`, `Data Table`, `Notes`) with `60/60` verified navigation buttons, hidden component sheets, `0` calc audit issues & automatic phone layouts.
+  - [`Macro_Affordability_Squeeze_2019_2026.twbx`](B.%20ML%20%26%20Analytics/tableau/Macro_Affordability_Squeeze_2019_2026.twbx) — **3 tab-linked editorial dashboards** (`Inflation`, `Payments`, `Notes`) with `12/12` verified navigation buttons, continuous 2019–2026 `MONTHTRUNC(Date)` curves, honest Aug 2026 KPIs & stress-test capital matrix.
+- **Excel Data Pack & Documentation:** [`CreditRisk_Tableau_DataPack.xlsx`](B.%20ML%20%26%20Analytics/tableau/CreditRisk_Tableau_DataPack.xlsx) *(340 KB, 7 clean sheets)* · [`METHODOLOGY_DATA_DICTIONARY.md`](B.%20ML%20%26%20Analytics/tableau/METHODOLOGY_DATA_DICTIONARY.md) · [`TABLEAU_BUILD_GUIDE.md`](B.%20ML%20%26%20Analytics/tableau/TABLEAU_BUILD_GUIDE.md)
+
 ---
 
 ## 7. Business Analysis & Enterprise Architecture
@@ -304,6 +364,13 @@ Execute notebooks in `B. ML & Analytics/` sequentially:
 01_eda.ipynb                     # Exploratory visual data profiling
 02_modeling.ipynb                # Train XGBoost & Logistic Regression models
 03_stress_testing.ipynb          # Run 4 macro stress scenarios and export EL matrix
+```
+
+### 8.5 Generate Tableau Public Data Pack & Packaged Workbooks (`.twbx`)
+Rebuild the lightweight 7-sheet Excel workbook, CSV marts, and validated `.twbx` dashboards via `cwtwb`:
+```bash
+python "B. ML & Analytics/tableau/build_tableau_data.py"
+python "B. ML & Analytics/tableau/build_tableau_workbooks.py"
 ```
 
 ---
